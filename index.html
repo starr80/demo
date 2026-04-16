@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>两弹一星·国之脊梁 | 邓稼先 & 钱学森</title>
+    <style>
+        :root {
+            --bg-dark: #0b1021;
+            --bg-card: rgba(20, 25, 45, 0.75);
+            --primary: #e63946;
+            --gold: #ffd700;
+            --cyan: #00f5d4;
+            --purple: #9d4edd;
+            --text-main: #f8f9fa;
+            --text-muted: #a0a8b8;
+            --font-main: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: radial-gradient(120% 120% at 0% 0%, #0f1535 0%, var(--bg-dark) 60%);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* 星空背景 */
+        #stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 3s) infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background: rgba(11, 16, 33, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+            z-index: 100;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--gold), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* 通用区块 */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255,215,0,0.15);
+            color: var(--gold);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-line {
+            width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--gold), var(--cyan));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* 动画工具类 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+        }
+        .hero-badge {
+            background: rgba(230, 57, 70, 0.2);
+            color: #ff8a92;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero h1 span.red { color: var(--primary); text-shadow: 0 0 20px rgba(230,57,70,0.4); }
+        .hero h1 span.gold { color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.4); }
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: clamp(20px, 5vw, 60px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-num {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+        .scroll-down {
+            position: absolute; bottom: 30px;
+            width: 30px; height: 30px;
+            border-right: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+            transform: rotate(45deg);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: rotate(45deg) translateY(0); }
+            40% { transform: rotate(45deg) translateY(-12px); }
+            60% { transform: rotate(45deg) translateY(-6px); }
+        }
+
+        /* 人物卡片 */
+        #profiles { background: linear-gradient(180deg, var(--bg-dark) 0%, #12183a 100%); }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-color: rgba(255,215,0,0.3);
+        }
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .avatar {
+            width: 120px; height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            border: 3px solid;
+        }
+        .deng .avatar { background: linear-gradient(135deg, #1a103a, #2d1b4e); border-color: var(--purple); box-shadow: 0 0 25px rgba(157,78,221,0.3); }
+        .qian .avatar { background: linear-gradient(135deg, #0f203a, #163052); border-color: var(--cyan); box-shadow: 0 0 25px rgba(0,245,212,0.3); }
+        .card-name {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .deng .card-name { color: var(--purple); }
+        .qian .card-name { color: var(--cyan); }
+        .card-title { text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .info-item {
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .info-label { color: var(--text-muted); font-size: 0.75rem; margin-bottom: 4px; }
+        .info-val { font-weight: 600; }
+        .bio { color: var(--text-muted); margin-bottom: 24px; line-height: 1.8; }
+        .quote {
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .deng .quote { border-color: var(--purple); }
+        .qian .quote { border-color: var(--cyan); }
+        .quote-author { text-align: right; font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 时间轴 */
+        #timeline { background: linear-gradient(180deg, #12183a 0%, #0d1229 100%); }
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--gold), var(--cyan), transparent);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+            align-items: center;
+        }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            position: relative;
+            transition: var(--transition);
+        }
+        .timeline-content:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .timeline-dot {
+            position: absolute;
+            left: 50%; top: 25px;
+            width: 18px; height: 18px;
+            background: var(--gold);
+            border: 3px solid var(--bg-dark);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(255,215,0,0.5);
+        }
+        .year {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .event { font-weight: 700; margin-bottom: 8px; font-size: 1.1rem; }
+        .desc { color: var(--text-muted); font-size: 0.95rem; }
+        .tag-who {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .t-deng { background: rgba(157,78,221,0.2); color: #c77dff; }
+        .t-qian { background: rgba(0,245,212,0.2); color: #00f5d4; }
+        .t-both { background: rgba(255,215,0,0.2); color: var(--gold); }
+
+        /* 贡献网格 */
+        #contrib { background: var(--bg-dark); }
+        .contrib-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contrib-card {
+            background: linear-gradient(145deg, rgba(20,25,45,0.9), rgba(15,20,40,0.9));
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: var(--transition);
+        }
+        .contrib-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); border-color: rgba(255,215,0,0.3); }
+        .c-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .c-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--gold); margin-bottom: 10px; }
+        .c-text { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* 精神 */
+        #spirit { background: linear-gradient(135deg, #0f1535 0%, #1a2040 50%, #0f1535 100%); text-align: center; }
+        .spirit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .spirit-card {
+            padding: 30px 20px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: var(--transition);
+        }
+        .spirit-card:hover { background: rgba(255,255,255,0.08); transform: scale(1.05); }
+        .s-icon { font-size: 2.8rem; margin-bottom: 15px; }
+        .s-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; }
+        .s-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .spirit-card:nth-child(1) .s-title { color: #ff8a92; }
+        .spirit-card:nth-child(2) .s-title { color: var(--gold); }
+        .spirit-card:nth-child(3) .s-title { color: var(--cyan); }
+        .spirit-card:nth-child(4) .s-title { color: #b185db; }
+
+        /* 页脚 */
+        footer {
+            background: #080c1c;
+            padding: 60px 5% 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-logo { font-size: 2.5rem; margin-bottom: 10px; }
+        .footer-text { color: var(--text-muted); max-width: 600px; margin: 0 auto 20px; font-size: 0.95rem; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--gold); }
+        .copyright { color: #4a5068; font-size: 0.8rem; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.03); }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 70px 4%; }
+            .timeline-container::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; align-items: flex-start; }
+            .timeline-content { width: calc(100% - 45px); margin-left: 45px; }
+            .timeline-dot { left: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="stars"></div>
+
+    <nav>
+        <div class="logo">两弹一星·国之脊梁</div>
+        <div class="nav-links">
+            <a href="#hero">首页</a>
+            <a href="#profiles">元勋风采</a>
+            <a href="#timeline">历史长河</a>
+            <a href="#contrib">卓越贡献</a>
+            <a href="#spirit">精神传承</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-badge">🇨🇳 致敬共和国功勋科学家</div>
+        <h1><span class="red">邓稼先</span> & <span class="gold">钱学森</span></h1>
+        <p class="hero-sub">他们以国之重器铸民族脊梁，以隐姓埋名换国泰民安。<br>在戈壁荒漠与浩瀚星空之间，刻下永不磨灭的中国印记。</p>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num">1964</div><div class="stat-label">第一颗原子弹</div></div>
+            <div class="stat"><div class="stat-num">1967</div><div class="stat-label">第一颗氢弹</div></div>
+            <div class="stat"><div class="stat-num">1970</div><div class="stat-label">第一颗卫星</div></div>
+            <div class="stat"><div class="stat-num">1999</div><div class="stat-label">功勋奖章颁发</div></div>
+        </div>
+        <div class="scroll-down"></div>
+    </section>
+
+    <section id="profiles">
+        <div class="section-header reveal">
+            <div class="section-tag">HEROES</div>
+            <h2 class="section-title">双星闪耀·国之栋梁</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="profile-card deng reveal">
+                <div class="avatar">🔬</div>
+                <h3 class="card-name">邓稼先</h3>
+                <p class="card-title">中国核武器理论奠基人 · "两弹元勋"</p>
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">生卒</div><div class="info-val">1924.06.25 — 1986.07.29</div></div>
+                    <div class="info-item"><div class="info-label">籍贯</div><div class="info-val">安徽省怀宁县</div></div>
+                    <div class="info-item"><div class="info-label">学府</div><div class="info-val">西南联大 / 普渡大学博士</div></div>
+                    <div class="info-item"><div class="info-label">核心</div><div class="info-val">原子弹/氢弹理论设计</div></div>
+                </div>
+                <p class="bio">1950年获博士学位后毅然归国。1958年奉命研制核武器，从此隐姓埋名28年。在极端艰苦条件下，带领团队用算盘完成海量计算，突破原子弹、氢弹理论设计，是中国核武器事业的开拓者与灵魂人物。</p>
+                <div class="quote">"一不为名，二不为利，但工作目标要奔世界先进水平。" <div class="quote-author">—— 邓稼先</div></div>
+                <div class="tags">
+                    <span class="tag">🏆 两弹元勋</span><span class="tag">📜 国家自然科学奖一等奖</span><span class="tag">🎖️ 追授两弹一星功勋奖章</span>
+                </div>
+            </div>
+
+            <div class="profile-card qian reveal">
+                <div class="avatar">🚀</div>
+                <h3 class="card-name">钱学森</h3>
+                <p class="card-title">中国航天事业奠基人 · "中国导弹之父"</p>
+                <div class="info-grid">
+                    <div class="info-item"><div class="info-label">生卒</div><div class="info-val">1911.12.11 — 2009.10.31</div></div>
+                    <div class="info-item"><div class="info-label">籍贯</div><div class="info-val">浙江省杭州市</div></div>
+                    <div class="info-item"><div class="info-label">学府</div><div class="info-val">交大 / MIT / Caltech博士</div></div>
+                    <div class="info-item"><div class="info-label">核心</div><div class="info-val">导弹/火箭/系统工程</div></div>
+                </div>
+                <p class="bio">世界著名空气动力学家，师从冯·卡门。1955年冲破美方重重阻挠回国。主持完成中国第一枚近程导弹、两弹结合试验、人造卫星规划。创立工程控制论与系统科学，奠定中国航天与国防现代化基石。</p>
+                <div class="quote">"我的事业在中国，我的成就在中国，我的归宿在中国。" <div class="quote-author">—— 钱学森</div></div>
+                <div class="tags">
+                    <span class="tag">🏆 航天之父</span><span class="tag">📜 国家杰出贡献科学家</span><span class="tag">🎖️ 两弹一星功勋奖章</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <div class="section-header reveal">
+            <div class="section-tag">TIMELINE</div>
+            <h2 class="section-title">岁月铭记·关键足迹</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-deng">邓稼先</span><div class="year">1950</div><div class="event">学成归国</div><div class="desc">获普渡大学博士学位仅9天，即登船回国，投身新中国建设。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-qian">钱学森</span><div class="year">1955</div><div class="event">冲破封锁归来</div><div class="desc">历经5年软禁，在中国政府交涉下终于踏上祖国土地。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-deng">邓稼先</span><div class="year">1958</div><div class="event">秘密受命</div><div class="desc">调入二机部第九研究所，任理论部主任，从此隐姓埋名。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-both">共同</span><div class="year">1960.11.05</div><div class="event">第一枚导弹发射成功</div><div class="desc">钱学森主持的"东风一号"近程地地导弹在酒泉基地成功发射。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-both">共同</span><div class="year">1964.10.16</div><div class="event">🔥 原子弹爆炸成功</div><div class="desc">罗布泊升起蘑菇云。邓稼先作为理论总负责人，贡献决定性作用。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-deng">邓稼先</span><div class="year">1967.06.17</div><div class="event">💥 氢弹试验成功</div><div class="desc">从原子弹到氢弹仅用2年8个月，创下世界最快速度。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-qian">钱学森</span><div class="year">1970.04.24</div><div class="event">🛰️ 东方红一号升空</div><div class="desc">中国第一颗人造卫星发射成功，钱学森任总体设计负责人之一。</div></div><div class="timeline-dot"></div></div>
+            <div class="timeline-item reveal"><div class="timeline-content"><span class="tag-who t-both">共同</span><div class="year">1999.09.18</div><div class="event">🏅 追授/授予功勋奖章</div><div class="desc">中共中央、国务院、中央军委颁发"两弹一星"功勋奖章。</div></div><div class="timeline-dot"></div></div>
+        </div>
+    </section>
+
+    <section id="contrib">
+        <div class="section-header reveal">
+            <div class="section-tag">CONTRIBUTIONS</div>
+            <h2 class="section-title">铸剑为犁·科学丰碑</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="contrib-grid">
+            <div class="contrib-card reveal">
+                <div class="c-icon">📐</div>
+                <h4 class="c-title">理论突破</h4>
+                <p class="c-text">邓稼先领导完成原子弹物理模型设计与爆轰模拟计算；钱学森提出火箭飞行理论与再入大气层热防护方案。</p>
+            </div>
+            <div class="contrib-card reveal">
+                <div class="c-icon">⚙️</div>
+                <h4 class="c-title">系统工程</h4>
+                <p class="c-text">开创中国大型国防科技工程管理模式。钱学森提出"总体设计部"理念，实现跨学科万人协同攻关。</p>
+            </div>
+            <div class="contrib-card reveal">
+                <div class="c-icon">🌍</div>
+                <h4 class="c-title">战略威慑</h4>
+                <p class="c-text">两弹结合试验成功，使中国真正具备可靠核反击能力，奠定大国地位，打破超级大国核垄断。</p>
+            </div>
+            <div class="contrib-card reveal">
+                <div class="c-icon">🌱</div>
+                <h4 class="c-title">人才梯队</h4>
+                <p class="c-text">亲自授课、编写教材，培养于敏、周光召、屠守锷等一大批顶尖科学家，构建中国现代科技人才体系。</p>
+            </div>
+            <div class="contrib-card reveal">
+                <div class="c-icon">🔭</div>
+                <h4 class="c-title">前瞻布局</h4>
+                <p class="c-text">晚年共同倡导和平利用核能、发展载人航天与深空探测，为中国科技长远发展指明战略方向。</p>
+            </div>
+            <div class="contrib-card reveal">
+                <div class="c-icon">📜</div>
+                <h4 class="c-title">学术著作</h4>
+                <p class="c-text">《原子核物理》《工程控制论》《物理力学讲义》等影响深远，部分理论至今仍为高校核心教材。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="spirit">
+        <div class="section-header reveal">
+            <div class="section-tag">LEGACY</div>
+            <h2 class="section-title">两弹一星精神</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="spirit-grid">
+            <div class="spirit-card reveal"><div class="s-icon">🇨🇳</div><h4 class="s-title">热爱祖国</h4><p class="s-text">放弃优厚待遇，义无反顾投身祖国最需要、最艰苦的事业。</p></div>
+            <div class="spirit-card reveal"><div class="s-icon">🔥</div><h4 class="s-title">无私奉献</h4><p class="s-text">隐姓埋名、淡泊名利，将个人理想融入国家命运。</p></div>
+            <div class="spirit-card reveal"><div class="s-icon">⚒️</div><h4 class="s-title">自力更生</h4><p class="s-text">在技术封锁中用算盘与手摇计算机，打出大国底气。</p></div>
+            <div class="spirit-card reveal"><div class="s-icon">🚀</div><h4 class="s-title">勇于登攀</h4><p class="s-text">瞄准世界前沿，敢闯无人区，实现从跟跑到并跑领跑。</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">⭐</div>
+        <p class="footer-text">山河无恙，因有人负重前行；星辰大海，因有人点燃火光。<br>致敬邓稼先、钱学森及所有"两弹一星"功勋科学家。</p>
+        <div class="footer-links">
+            <a href="#hero">首页</a>
+            <a href="#profiles">元勋风采</a>
+            <a href="#timeline">历史长河</a>
+            <a href="#contrib">卓越贡献</a>
+            <a href="#spirit">精神传承</a>
+        </div>
+        <div class="copyright">© 2024 致敬国之脊梁</div>
+    </footer>
+
+    <script>
+        // 动态星空
+        const starContainer = document.getElementById('stars');
+        for(let i=0; i<180; i++){
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random()*100+'%';
+            s.style.top = Math.random()*100+'%';
+            s.style.width = s.style.height = (Math.random()*2+1)+'px';
+            s.style.setProperty('--d', (Math.random()*4+2)+'s');
+            s.style.animationDelay = Math.random()*5+'s';
+            starContainer.appendChild(s);
+        }
+
+        // 滚动渐显
+        const observer = new IntersectionObserver((entries)=>{
+            entries.forEach(e=>{
+                if(e.isIntersecting) e.target.classList.add('visible');
+            })
+        }, {threshold:0.15, rootMargin:'-50px'});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+        // 导航高亮
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', ()=>{
+            let current = '';
+            sections.forEach(sec=>{
+                const top = sec.offsetTop - 100;
+                if(window.pageYOffset >= top) current = sec.getAttribute('id');
+            });
+            navLinks.forEach(a=>{
+                a.classList.remove('active');
+                if(a.getAttribute('href')==='#'+current) a.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
